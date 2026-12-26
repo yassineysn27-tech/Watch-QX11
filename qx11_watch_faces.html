@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ستوديو أوجه ساعة QX11 — 240×282</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    .qx11-bezel {
+      background: linear-gradient(145deg, #2d3139 0%, #14171c 45%, #0c0e12 100%);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.16),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .qx11-screen-wrap {
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 3px #050608,
+        0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .qx11-crown {
+      background: repeating-linear-gradient(
+        180deg,
+        #3a3f4a 0px,
+        #3a3f4a 3px,
+        #171a20 3px,
+        #171a20 6px
+      );
+      box-shadow: 2px 0 8px rgba(0,0,0,0.5), inset -1px 0 1px rgba(255,255,255,0.2);
+    }
+    .qx11-btn {
+      background: linear-gradient(180deg, #323742, #181b21);
+      box-shadow: 2px 0 6px rgba(0,0,0,0.45), inset -1px 0 1px rgba(255,255,255,0.18);
+    }
+    .face-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .face-card:hover {
+      transform: translateY(-2px);
+    }
+    .face-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .swatch {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--foreground);
+    }
+    .watch-strap {
+      background: linear-gradient(90deg, #1b1e24 0%, #2a2f38 50%, #1b1e24 100%);
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.55);
+    }
+    @media (max-width: 640px) {
+      .qx11-bezel-main { transform: scale(0.92); transform-origin: center top; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm">QX</span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ستوديو أوجه ساعة QX11</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          معاينة حية بدقة الشاشة الأصلية <span dir="ltr" class="font-mono font-semibold text-[var(--foreground)]">240×282</span> بكسل — شاشة <span dir="ltr">1.96&Prime; HD IPS</span> (معالج Realtek RTL8763EWE / GloryFit BLE 5.2)
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">8 أوجه مصممة يدوياً</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[var(--foreground)]">RGB565 / PNG</span>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Interactive QX11 Hardware Preview -->
+      <div class="lg:col-span-5 flex flex-col items-center bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6">
+        <div class="w-full flex items-center justify-between mb-3">
+          <div>
+            <h2 id="selectedTitle" class="text-base font-bold">الفخامة الذهبية</h2>
+            <p id="selectedSubtitle" class="text-xs text-[var(--muted-foreground)]">مينا كلاسيكي بأرقام رومانية وتفاصيل ذهبية</p>
+          </div>
+          <span id="liveBadge" dir="ltr" class="text-xs px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono tabular-nums text-[var(--muted-foreground)]">240×282</span>
+        </div>
+
+        <!-- QX11 Hardware Shell -->
+        <div class="qx11-bezel-main flex flex-col items-center my-2 select-none">
+          <!-- Top strap -->
+          <div class="watch-strap w-36 h-10 rounded-t-xl -mb-1 relative">
+            <div class="absolute inset-x-4 top-3 h-1 rounded-full bg-black/30"></div>
+          </div>
+
+          <!-- Watch Body + Side Buttons -->
+          <div class="relative flex items-center">
+            <!-- Body -->
+            <div class="qx11-bezel relative p-[14px] rounded-[46px]">
+              <div class="qx11-screen-wrap bg-black">
+                <canvas id="mainCanvas" width="240" height="282" class="block w-[240px] h-[282px]"></canvas>
+              </div>
+            </div>
+            <!-- Physical Encoder Crown & Side Button (right side on real watch) -->
+            <div class="qx11-crown absolute -right-[9px] top-[62px] w-[10px] h-[44px] rounded-r-md"></div>
+            <div class="qx11-btn absolute -right-[7px] top-[168px] w-[8px] h-[52px] rounded-r-md"></div>
+          </div>
+
+          <!-- Bottom strap -->
+          <div class="watch-strap w-36 h-10 rounded-b-xl -mt-1 relative">
+            <div class="absolute inset-x-4 bottom-3 h-1 rounded-full bg-black/30"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full mt-3 pt-4 border-t border-[var(--border)]">
+          <button id="downloadPngBtn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+            تنزيل PNG بدقة <span dir="ltr">240×282</span>
+          </button>
+          <button id="aodToggleBtn" class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+            وضع السكون (AOD): متوقف
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Customizer + Gallery -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Customizer Controls -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">تخصيص الوجه المباشر</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">تُحفظ نفس الإعدادات في تطبيق الأندرويد</span>
+          </div>
+
+          <!-- Accent Swatches -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-[var(--muted-foreground)]">لون السمة</span>
+            <div id="swatchList" class="flex items-center gap-2.5 flex-wrap"></div>
+          </div>
+
+          <!-- Toggles Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="opt24h" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>نظام 24 ساعة</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="optSeconds" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>عرض الثواني</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="optDate" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>عرض التاريخ</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="optHr" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>نبض القلب (BPM)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="optSteps" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>عداد الخطوات</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+              <input id="optBattery" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>نسبة البطارية</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Face Gallery Grid -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">مكتبة أوجه QX11</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">اختر وجهاً للمعاينة والتخصيص</span>
+          </div>
+          <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const W = 240, H = 282;
+    const ACCENTS = [
+      { id: 'gold', name: 'ذهبي ملكي', color: '#E8B84B', glow: 'rgba(232,184,75,0.45)' },
+      { id: 'cyan', name: 'سماوي نيون', color: '#22D3EE', glow: 'rgba(34,211,238,0.45)' },
+      { id: 'emerald', name: 'زمردي', color: '#34D399', glow: 'rgba(52,211,153,0.45)' },
+      { id: 'coral', name: 'مرجاني', color: '#FB7185', glow: 'rgba(251,113,133,0.45)' },
+      { id: 'amber', name: 'عنبري تكتيكي', color: '#F59E0B', glow: 'rgba(245,158,11,0.45)' },
+      { id: 'violet', name: 'بنفسجي', color: '#A78BFA', glow: 'rgba(167,139,250,0.45)' },
+      { id: 'ice', name: 'أبيض ثلجي', color: '#F1F5F9', glow: 'rgba(241,245,249,0.35)' },
+    ];
+
+    const FACES = [
+      { id: 'royal_gold', name: 'الفخامة الذهبية', sub: 'مينا كلاسيكي بأرقام رومانية وتفاصيل ذهبية', defaultAccent: 'gold' },
+      { id: 'crescent', name: 'الأندلس والهلال', sub: 'زخرفة هندسية إسلامية وهلال متوهج', defaultAccent: 'emerald' },
+      { id: 'cyber_neon', name: 'نيون سايبر', sub: 'أرقام مستقبلية بإضاءة نيون ومؤشرات رقمية', defaultAccent: 'cyan' },
+      { id: 'tactical', name: 'التكتيكي العسكري', sub: 'يناسب التصميم المتين لساعة QX11', defaultAccent: 'amber' },
+      { id: 'desert_dune', name: 'الصحراء المغربية', sub: 'كثبان ذهبية عند الغروب بتصميم هادئ', defaultAccent: 'gold' },
+      { id: 'pulse_aero', name: 'الرياضي التوربو', sub: 'حلقات نشاط ثلاثية وأرقام رياضية جريئة', defaultAccent: 'coral' },
+      { id: 'zen_minimal', name: 'البساطة الهادئة', sub: 'عقارب رفيعة وتباين راقٍ مع مساحات مريحة', defaultAccent: 'ice' },
+      { id: 'aurora_glass', name: 'الشفق القطبي', sub: 'موجات ضوئية ساحرة وبطاقة زجاجية عصرية', defaultAccent: 'violet' },
+    ];
+
+    const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+    let state = {
+      faceId: 'royal_gold',
+      accent: ACCENTS[0],
+      aod: false,
+      use24h: true,
+      showSeconds: true,
+      showDate: true,
+      showHr: true,
+      showSteps: true,
+      showBattery: true,
+      steps: 8420,
+      hr: 72,
+      battery: 86,
+      kcal: 384,
+      spo2: 98,
+    };
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function getTimeParts(now) {
+      const h24 = now.getHours();
+      const h = state.use24h ? h24 : (h24 % 12 || 12);
+      const ampm = h24 >= 12 ? 'م' : 'ص';
+      return {
+        hh: pad2(h),
+        mm: pad2(now.getMinutes()),
+        ss: pad2(now.getSeconds()),
+        h24,
+        min: now.getMinutes(),
+        sec: now.getSeconds(),
+        ampm,
+        day: AR_DAYS[now.getDay()],
+        dateShort: `${now.getDate()} ${AR_MONTHS[now.getMonth()]}`,
+        numDate: `${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}`
+      };
+    }
+
+    function drawMiniHeart(ctx, cx, cy, s, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + s * 0.65);
+      ctx.bezierCurveTo(cx - s, cy + s * 0.05, cx - s, cy - s * 0.65, cx, cy - s * 0.2);
+      ctx.bezierCurveTo(cx + s, cy - s * 0.65, cx + s, cy + s * 0.05, cx, cy + s * 0.65);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBatteryIcon(ctx, x, y, pct, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      roundRect(ctx, x, y, 22, 11, 2.5);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.fillRect(x + 23, y + 3, 2.2, 5);
+      const fw = Math.max(2, Math.round((18 * pct) / 100));
+      ctx.fillStyle = pct < 20 ? '#EF4444' : color;
+      roundRect(ctx, x + 2, y + 2, fw, 7, 1.2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderFace(ctx, faceId, opts, now) {
+      const t = getTimeParts(now);
+      const acc = opts.accent.color;
+      const glow = opts.accent.glow;
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.direction = 'ltr';
+      ctx.textBaseline = 'middle';
+
+      // Always-On Display mode
+      if (opts.aod) {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, H);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.font = '300 62px system-ui, sans-serif';
+        ctx.fillText(`${t.hh}`, W / 2, 102);
+        ctx.fillStyle = acc;
+        ctx.globalAlpha = 0.72;
+        ctx.font = '700 62px system-ui, sans-serif';
+        ctx.fillText(`${t.mm}`, W / 2, 166);
+        ctx.globalAlpha = 0.5;
+        if (opts.showDate) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '500 14px system-ui, sans-serif';
+          ctx.fillText(`${t.day} · ${t.dateShort}`, W / 2, 220);
+        }
+        ctx.globalAlpha = 0.38;
+        ctx.fillStyle = acc;
+        ctx.font = '600 11px monospace';
+        ctx.fillText(`AOD  ${opts.battery}%`, W / 2, 250);
+        ctx.restore();
+        return;
+      }
+
+      if (faceId === 'royal_gold') {
+        // Obsidian guilloche background
+        const bg = ctx.createRadialGradient(W/2, H/2 - 12, 10, W/2, H/2, 190);
+        bg.addColorStop(0, '#1B1812');
+        bg.addColorStop(0.55, '#0F0E0C');
+        bg.addColorStop(1, '#050504');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle guilloche rays
+        ctx.save();
+        ctx.translate(W/2, H/2 - 6);
+        ctx.strokeStyle = 'rgba(232,184,75,0.06)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * 20, Math.sin(a) * 20);
+          ctx.lineTo(Math.cos(a) * 140, Math.sin(a) * 140);
+          ctx.stroke();
+        }
+        // Double bezel ring
+        ctx.strokeStyle = acc;
+        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 104, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Tick marks & Roman numerals
+        const romans = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const major = i % 5 === 0;
+          ctx.strokeStyle = major ? acc : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = major ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (major ? 86 : 90), Math.sin(a) * (major ? 86 : 90));
+          ctx.lineTo(Math.cos(a) * 95, Math.sin(a) * 95);
+          ctx.stroke();
+        }
+        ctx.fillStyle = acc;
+        ctx.font = '700 13px Georgia, serif';
+        ctx.textAlign = 'center';
+        [0, 3, 6, 9].forEach(idx => {
+          const a = (idx / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillText(romans[idx], Math.cos(a) * 72, Math.sin(a) * 72 + 1);
+        });
+
+        // Brand emblem
+        ctx.fillStyle = 'rgba(232,184,75,0.8)';
+        ctx.font = '600 9px Georgia, serif';
+        ctx.fillText('QX11 · GENEVE', 0, -34);
+
+        // Date window at 3 o'clock
+        if (opts.showDate) {
+          roundRect(ctx, 26, -10, 32, 20, 4);
+          ctx.fillStyle = '#0A0908';
+          ctx.fill();
+          ctx.strokeStyle = acc;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '700 11px monospace';
+          ctx.fillText(pad2(now.getDate()), 42, 1);
+        }
+
+        // Sub-dial battery at 6
+        if (opts.showBattery) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 38, 18, Math.PI * 0.85, Math.PI * 2.15); ctx.stroke();
+          ctx.strokeStyle = acc;
+          ctx.beginPath();
+          ctx.arc(0, 38, 18, Math.PI * 0.85, Math.PI * 0.85 + (Math.PI * 1.3 * opts.battery) / 100);
+          ctx.stroke();
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '700 9px monospace';
+          ctx.fillText(`${opts.battery}%`, 0, 39);
+        }
+
+        // Hands
+        const hAng = (((t.h24 % 12) + t.min / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+        const mAng = ((t.min + t.sec / 60) / 60) * Math.PI * 2 - Math.PI / 2;
+        const sAng = (t.sec / 60) * Math.PI * 2 - Math.PI / 2;
+
+        // Hour hand
+        ctx.save();
+        ctx.rotate(hAng);
+        ctx.fillStyle = '#F5E6C4';
+        ctx.shadowColor = 'rgba(0,0,0,0.7)';
+        ctx.shadowBlur = 4;
+        ctx.beginPath(); ctx.moveTo(-8, -3); ctx.lineTo(44, -2); ctx.lineTo(54, 0); ctx.lineTo(44, 2); ctx.lineTo(-8, 3); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        // Minute hand
+        ctx.save();
+        ctx.rotate(mAng);
+        ctx.fillStyle = acc;
+        ctx.shadowColor = 'rgba(0,0,0,0.7)';
+        ctx.shadowBlur = 4;
+        ctx.beginPath(); ctx.moveTo(-10, -2.5); ctx.lineTo(68, -1.6); ctx.lineTo(80, 0); ctx.lineTo(68, 1.6); ctx.lineTo(-10, 2.5); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        if (opts.showSeconds) {
+          ctx.save();
+          ctx.rotate(sAng);
+          ctx.strokeStyle = '#FDE68A';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(84, 0); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = acc;
+        ctx.beginPath(); ctx.arc(0, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0D0C0A';
+        ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Top & bottom subtle pills
+        ctx.textAlign = 'center';
+        if (opts.showDate) {
+          ctx.fillStyle = 'rgba(232,184,75,0.85)';
+          ctx.font = '600 11px system-ui, sans-serif';
+          ctx.fillText(t.day, W / 2, 18);
+        }
+        if (opts.showSteps || opts.showHr) {
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '600 10px monospace';
+          const parts = [];
+          if (opts.showSteps) parts.push(`${opts.steps.toLocaleString()} STP`);
+          if (opts.showHr) parts.push(`${opts.hr} BPM`);
+          ctx.fillText(parts.join('  ·  '), W / 2, 265);
+        }
+
+      } else if (faceId === 'crescent') {
+        // Rich midnight emerald dome gradient
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#041C1A');
+        bg.addColorStop(0.5, '#072C27');
+        bg.addColorStop(1, '#021210');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 8-point Andalusian geometric star pattern
+        ctx.save();
+        ctx.translate(W/2, 92);
+        ctx.strokeStyle = acc;
+        ctx.globalAlpha = 0.14;
+        ctx.lineWidth = 1.2;
+        for (let r of [70, 96]) {
+          ctx.save();
+          ctx.strokeRect(-r/2, -r/2, r, r);
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeRect(-r/2, -r/2, r, r);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+
+        // Glowing Crescent Moon
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = acc;
+        ctx.beginPath(); ctx.arc(0, -10, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#062622';
+        ctx.beginPath(); ctx.arc(10, -15, 24, 0, Math.PI * 2); ctx.fill();
+
+        // Tiny glowing stars
+        ctx.fillStyle = '#FEF3C7';
+        [[-52, -32, 2], [48, -28, 2.2], [-38, 12, 1.5], [58, 4, 1.7], [0, -52, 2], [30, -48, 1.3]].forEach(([sx, sy, sr]) => {
+          ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+
+        // Ornate arch border
+        ctx.strokeStyle = acc;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 1.4;
+        roundRect(ctx, 10, 10, W - 20, H - 20, 28);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Time block
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 54px system-ui, sans-serif';
+        ctx.fillText(`${t.hh}:${t.mm}`, W / 2, 168);
+
+        if (opts.showSeconds) {
+          ctx.fillStyle = acc;
+          ctx.font = '600 13px monospace';
+          ctx.fillText(`${t.ss}${opts.use24h ? '' : ' ' + t.ampm}`, W / 2, 200);
+        }
+        if (opts.showDate) {
+          roundRect(ctx, 50, 214, 140, 22, 11);
+          ctx.fillStyle = 'rgba(0,0,0,0.32)';
+          ctx.fill();
+          ctx.strokeStyle = acc;
+          ctx.globalAlpha = 0.5;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#FEF3C7';
+          ctx.font = '600 11px system-ui, sans-serif';
+          ctx.fillText(`${t.day} · ${t.dateShort}`, W / 2, 225);
+        }
+
+        // Bottom metrics
+        ctx.font = '600 10px monospace';
+        if (opts.showHr) {
+          drawMiniHeart(ctx, 40, 255, 5, '#FB7185');
+          ctx.fillStyle = '#E2E8F0';
+          ctx.textAlign = 'left';
+          ctx.fillText(`${opts.hr}`, 50, 256);
+        }
+        if (opts.showSteps) {
+          ctx.fillStyle = acc;
+          ctx.textAlign = 'center';
+          ctx.fillText(`${opts.steps.toLocaleString()} خطوة`, W / 2, 256);
+        }
+        if (opts.showBattery) {
+          drawBatteryIcon(ctx, 184, 250, opts.battery, acc);
+        }
+
+      } else if (faceId === 'cyber_neon') {
+        ctx.fillStyle = '#06080F';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle cyber grid lines
+        ctx.strokeStyle = 'rgba(34,211,238,0.08)';
+        ctx.lineWidth = 1;
+        for (let y = 0; y < H; y += 22) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        for (let x = 0; x < W; x += 22) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+
+        // Corner brackets (safe inside curved bezel)
+        ctx.strokeStyle = acc;
+        ctx.lineWidth = 2.2;
+        [[18, 18, 1, 1], [W-18, 18, -1, 1], [18, H-18, 1, -1], [W-18, H-18, -1, -1]].forEach(([x, y, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + dy * 14); ctx.lineTo(x, y); ctx.lineTo(x + dx * 14, y);
+          ctx.stroke();
+        });
+
+        // Top bar
+        ctx.fillStyle = acc;
+        ctx.font = '700 9.5px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('QX11 // OS.5', 30, 34);
+        if (opts.showBattery) {
+          ctx.textAlign = 'right';
+          ctx.fillText(`${opts.battery}%`, W - 30, 34);
+        }
+
+        // Stacked glowing digits
+        ctx.textAlign = 'center';
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '900 72px monospace';
+        ctx.fillText(t.hh, W / 2, 92);
+        ctx.fillStyle = acc;
+        ctx.fillText(t.mm, W / 2, 160);
+        ctx.shadowBlur = 0;
+
+        // Horizontal neon divider with seconds
+        ctx.fillStyle = '#1E293B';
+        roundRect(ctx, 26, 204, 188, 6, 3);
+        ctx.fill();
+        ctx.fillStyle = acc;
+        const secW = Math.max(8, (188 * t.sec) / 60);
+        roundRect(ctx, 26, 204, secW, 6, 3);
+        ctx.fill();
+
+        if (opts.showSeconds) {
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '700 10.5px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(`SEC ${t.ss}`, W - 26, 194);
+        }
+        if (opts.showDate) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '600 10.5px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`${t.numDate} ${t.day}`, 26, 194);
+        }
+
+        // Telemetry cards
+        if (opts.showHr) {
+          roundRect(ctx, 22, 220, 92, 42, 10);
+          ctx.fillStyle = 'rgba(251,113,133,0.12)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251,113,133,0.5)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          drawMiniHeart(ctx, 38, 234, 4.5, '#FB7185');
+          ctx.fillStyle = '#FB7185';
+          ctx.font = '700 9px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('HEART', 48, 234);
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '800 14.5px monospace';
+          ctx.fillText(`${opts.hr} bpm`, 32, 251);
+        }
+        if (opts.showSteps) {
+          roundRect(ctx, 126, 220, 92, 42, 10);
+          ctx.fillStyle = 'rgba(34,211,238,0.1)';
+          ctx.fill();
+          ctx.strokeStyle = acc;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = acc;
+          ctx.font = '700 9px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('STEPS', 136, 234);
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '800 14.5px monospace';
+          ctx.fillText(`${opts.steps.toLocaleString()}`, 136, 251);
+        }
+
+      } else if (faceId === 'tactical') {
+        // Rugged matte carbon background
+        ctx.fillStyle = '#111410';
+        ctx.fillRect(0, 0, W, H);
+
+        // Diagonal subtle hash stripes
+        ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+        ctx.lineWidth = 4;
+        for (let i = -H; i < W + H; i += 14) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - 60, H); ctx.stroke();
+        }
+
+        // Compass heading strip at top (safe margin)
+        roundRect(ctx, 22, 16, W - 44, 24, 6);
+        ctx.fillStyle = '#1B2019';
+        ctx.fill();
+        ctx.strokeStyle = acc;
+        ctx.globalAlpha = 0.6;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#94A390';
+        ctx.font = '700 9.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('NW · 315° · N · 015° · NE', W / 2, 28);
+        ctx.fillStyle = acc;
+        ctx.beginPath(); ctx.moveTo(W/2, 44); ctx.lineTo(W/2 - 5, 39); ctx.lineTo(W/2 + 5, 39); ctx.closePath(); ctx.fill();
+
+        // Main tactical clock frame
+        roundRect(ctx, 16, 50, W - 32, 104, 10);
+        ctx.fillStyle = '#181C16';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = acc;
+        ctx.font = '900 48px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${t.hh}:${t.mm}`, opts.showSeconds ? 98 : W / 2, 95);
+        if (opts.showSeconds) {
+          ctx.fillStyle = '#E2E8E0';
+          ctx.font = '800 20px monospace';
+          ctx.fillText(t.ss, 196, 102);
+        }
+        if (opts.showDate) {
+          ctx.fillStyle = '#A8B5A2';
+          ctx.font = '700 10.5px monospace';
+          ctx.fillText(`${t.day}  |  ${t.numDate}/${now.getFullYear()}`, W / 2, 136);
+        }
+
+        // 4 tactical data blocks
+        const blocks = [
+          { label: 'BATT', val: `${opts.battery}%`, show: opts.showBattery, col: '#4ADE80' },
+          { label: 'PULSE', val: `${opts.hr}`, show: opts.showHr, col: '#FB7185' },
+          { label: 'STEPS', val: `${opts.steps}`, show: opts.showSteps, col: acc },
+          { label: 'KCAL', val: `${opts.kcal}`, show: true, col: '#38BDF8' },
+        ];
+        blocks.forEach((b, i) => {
+          const x = 16 + (i % 2) * 107;
+          const y = 164 + Math.floor(i / 2) * 46;
+          roundRect(ctx, x, y, 101, 40, 7);
+          ctx.fillStyle = '#181C16';
+          ctx.fill();
+          ctx.strokeStyle = b.show ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.04)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          if (b.show) {
+            ctx.fillStyle = b.col;
+            ctx.fillRect(x, y + 6, 3.5, 28);
+            ctx.fillStyle = '#8FA08A';
+            ctx.font = '700 8.5px monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(b.label, x + 10, y + 13);
+            ctx.fillStyle = '#F8FAF7';
+            ctx.font = '800 15px monospace';
+            ctx.fillText(b.val, x + 10, y + 28);
+          }
+        });
+
+        ctx.fillStyle = '#6B7A66';
+        ctx.font = '700 8.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('QX11 RUGGED · 3ATM · BLE 5.2', W / 2, 266);
+
+      } else if (faceId === 'desert_dune') {
+        // Warm Moroccan sunset sky
+        const sky = ctx.createLinearGradient(0, 0, 0, 195);
+        sky.addColorStop(0, '#1E1428');
+        sky.addColorStop(0.45, '#6B2A3E');
+        sky.addColorStop(0.8, '#D97236');
+        sky.addColorStop(1, '#F6B95E');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Glowing horizon sun (ring tracks battery)
+        ctx.save();
+        ctx.fillStyle = '#FEF3C7';
+        ctx.shadowColor = '#F59E0B';
+        ctx.shadowBlur = 24;
+        ctx.beginPath(); ctx.arc(W/2, 162, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Layered dunes
+        ctx.fillStyle = '#B8532A';
+        ctx.beginPath(); ctx.moveTo(0, 185); ctx.quadraticCurveTo(60, 152, 140, 182); ctx.quadraticCurveTo(200, 198, W, 170); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#7A2F1C';
+        ctx.beginPath(); ctx.moveTo(0, 212); ctx.quadraticCurveTo(85, 184, 165, 214); ctx.quadraticCurveTo(212, 226, W, 200); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#2B1312';
+        ctx.beginPath(); ctx.moveTo(0, 240); ctx.quadraticCurveTo(70, 226, 150, 242); ctx.quadraticCurveTo(205, 252, W, 232); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+        // Crisp floating clock
+        ctx.textAlign = 'center';
+        if (opts.showDate) {
+          ctx.fillStyle = 'rgba(255,248,231,0.88)';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText(`${t.day} · ${t.dateShort}`, W / 2, 36);
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '300 56px system-ui, sans-serif';
+        ctx.fillText(`${t.hh}:${t.mm}`, W / 2, 92);
+        if (opts.showSeconds) {
+          ctx.fillStyle = '#FDE68A';
+          ctx.font = '600 12px monospace';
+          ctx.fillText(`${t.ss}${opts.use24h ? '' : ' ' + t.ampm}`, W / 2, 130);
+        }
+
+        // Bottom metrics on dark foreground dune
+        ctx.font = '600 10px monospace';
+        if (opts.showSteps) {
+          ctx.fillStyle = '#FDE68A';
+          ctx.textAlign = 'left';
+          ctx.fillText(`STP ${opts.steps}`, 24, 260);
+        }
+        if (opts.showHr) {
+          ctx.fillStyle = '#FDA4AF';
+          ctx.textAlign = 'center';
+          ctx.fillText(`♥ ${opts.hr}`, W / 2, 260);
+        }
+        if (opts.showBattery) {
+          ctx.fillStyle = '#F8FAFC';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${opts.battery}%`, W - 24, 260);
+        }
+
+      } else if (faceId === 'pulse_aero') {
+        ctx.fillStyle = '#09090D';
+        ctx.fillRect(0, 0, W, H);
+
+        // Triple fitness rings
+        const cx = W / 2, cy = 88;
+        const rings = [
+          { r: 58, pct: Math.min(1, opts.steps / 10000), col: acc, show: opts.showSteps },
+          { r: 46, pct: Math.min(1, opts.kcal / 600), col: '#22D3EE', show: true },
+          { r: 34, pct: Math.min(1, opts.battery / 100), col: '#34D399', show: opts.showBattery },
+        ];
+        rings.forEach(ring => {
+          ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(cx, cy, ring.r, 0, Math.PI * 2); ctx.stroke();
+          if (ring.show) {
+            ctx.strokeStyle = ring.col;
+            ctx.beginPath(); ctx.arc(cx, cy, ring.r, -Math.PI/2, -Math.PI/2 + Math.PI * 2 * ring.pct); ctx.stroke();
+          }
+        });
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '800 16px monospace';
+        ctx.fillText(`${opts.hr}`, cx, cy - 3);
+        ctx.fillStyle = '#FB7185';
+        ctx.font = '700 8px monospace';
+        ctx.fillText('BPM', cx, cy + 12);
+
+        // Bold italic sporty time
+        ctx.save();
+        ctx.font = 'italic 900 48px system-ui, sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`${t.hh}`, W / 2 - 48, 192);
+        ctx.fillStyle = acc;
+        ctx.fillText(`${t.mm}`, W / 2 + 48, 192);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '800 30px system-ui, sans-serif';
+        ctx.fillText(':', W / 2, 189);
+        ctx.restore();
+
+        if (opts.showDate) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '600 11px system-ui, sans-serif';
+          ctx.fillText(`${t.day} · ${t.dateShort}${opts.showSeconds ? ' · ' + t.ss : ''}`, W / 2, 228);
+        }
+
+        // Bottom pill bar
+        roundRect(ctx, 18, 244, W - 36, 24, 12);
+        ctx.fillStyle = '#18181F';
+        ctx.fill();
+        ctx.font = '700 10px monospace';
+        ctx.fillStyle = acc;
+        ctx.textAlign = 'left';
+        ctx.fillText(opts.showSteps ? `STP ${opts.steps}` : 'ACTIVE', 30, 256);
+        ctx.fillStyle = '#34D399';
+        ctx.textAlign = 'right';
+        ctx.fillText(opts.showBattery ? `BAT ${opts.battery}%` : `${opts.kcal} KCAL`, W - 30, 256);
+
+      } else if (faceId === 'zen_minimal') {
+        ctx.fillStyle = '#121518';
+        ctx.fillRect(0, 0, W, H);
+
+        // Delicate outer circle
+        ctx.save();
+        ctx.translate(W/2, H/2 - 8);
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          const isQ = i % 3 === 0;
+          ctx.fillStyle = isQ ? acc : 'rgba(255,255,255,0.28)';
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * 92, Math.sin(a) * 92, isQ ? 3.2 : 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Minimal digital pill under center
+        if (opts.showDate) {
+          roundRect(ctx, -38, 30, 76, 22, 11);
+          ctx.fillStyle = 'rgba(255,255,255,0.07)';
+          ctx.fill();
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '600 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${t.numDate} ${t.day}`, 0, 41);
+        }
+
+        const hAng = (((t.h24 % 12) + t.min / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+        const mAng = ((t.min + t.sec / 60) / 60) * Math.PI * 2 - Math.PI / 2;
+        const sAng = (t.sec / 60) * Math.PI * 2 - Math.PI / 2;
+
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#F8FAFC';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(hAng) * 48, Math.sin(hAng) * 48); ctx.stroke();
+
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(mAng) * 76, Math.sin(mAng) * 76); ctx.stroke();
+
+        if (opts.showSeconds) {
+          ctx.strokeStyle = '#FB7185';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(-Math.cos(sAng) * 14, -Math.sin(sAng) * 14); ctx.lineTo(Math.cos(sAng) * 82, Math.sin(sAng) * 82); ctx.stroke();
+        }
+        ctx.fillStyle = acc;
+        ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        if (opts.showBattery || opts.showHr) {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '600 10px monospace';
+          ctx.textAlign = 'center';
+          const s = [];
+          if (opts.showHr) s.push(`${opts.hr} bpm`);
+          if (opts.showBattery) s.push(`${opts.battery}%`);
+          ctx.fillText(s.join('  ·  '), W / 2, 260);
+        }
+
+      } else if (faceId === 'aurora_glass') {
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(0, 0, W, H);
+
+        // Aurora blobs
+        const b1 = ctx.createRadialGradient(48, 66, 8, 48, 66, 128);
+        b1.addColorStop(0, 'rgba(52,211,153,0.72)');
+        b1.addColorStop(1, 'rgba(52,211,153,0)');
+        ctx.fillStyle = b1; ctx.fillRect(0, 0, W, H);
+
+        const b2 = ctx.createRadialGradient(196, 118, 8, 196, 118, 134);
+        b2.addColorStop(0, 'rgba(139,92,246,0.78)');
+        b2.addColorStop(1, 'rgba(139,92,246,0)');
+        ctx.fillStyle = b2; ctx.fillRect(0, 0, W, H);
+
+        const b3 = ctx.createRadialGradient(90, 240, 8, 90, 240, 120);
+        b3.addColorStop(0, 'rgba(34,211,238,0.55)');
+        b3.addColorStop(1, 'rgba(34,211,238,0)');
+        ctx.fillStyle = b3; ctx.fillRect(0, 0, W, H);
+
+        // Frosted glass card
+        roundRect(ctx, 18, 40, W - 36, 152, 24);
+        ctx.fillStyle = 'rgba(255,255,255,0.11)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        if (opts.showDate) {
+          ctx.fillStyle = 'rgba(255,255,255,0.86)';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText(`${t.day} · ${t.dateShort}`, W / 2, 66);
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 58px system-ui, sans-serif';
+        ctx.fillText(`${t.hh}:${t.mm}`, W / 2, 122);
+        if (opts.showSeconds) {
+          ctx.fillStyle = acc;
+          ctx.font = '700 13px monospace';
+          ctx.fillText(`${t.ss}${opts.use24h ? ' SEC' : ' ' + t.ampm}`, W / 2, 162);
+        }
+
+        // Bottom glass chips
+        const chips = [
+          { show: opts.showHr, txt: `♥ ${opts.hr}`, col: '#FDA4AF' },
+          { show: opts.showSteps, txt: `${opts.steps}`, col: '#6EE7B7' },
+          { show: opts.showBattery, txt: `${opts.battery}%`, col: '#FDE68A' },
+        ].filter(c => c.show);
+        if (chips.length) {
+          const cw = (W - 36 - (chips.length - 1) * 8) / chips.length;
+          chips.forEach((c, i) => {
+            const x = 18 + i * (cw + 8);
+            roundRect(ctx, x, 212, cw, 44, 14);
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = c.col;
+            ctx.font = '700 12px monospace';
+            ctx.fillText(c.txt, x + cw / 2, 234);
+          });
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function buildUI() {
+      // Swatches
+      const swList = document.getElementById('swatchList');
+      swList.innerHTML = '';
+      ACCENTS.forEach(a => {
+        const btn = document.createElement('button');
+        btn.title = a.name;
+        btn.className = `swatch w-6 h-6 rounded-full cursor-pointer ${state.accent.id === a.id ? 'active' : ''}`;
+        btn.style.backgroundColor = a.color;
+        btn.onclick = () => {
+          state.accent = a;
+          buildUI();
+          drawAll();
+        };
+        swList.appendChild(btn);
+      });
+
+      // Gallery
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      FACES.forEach(f => {
+        const card = document.createElement('button');
+        card.className = `face-card text-right p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col items-center gap-2 cursor-pointer ${state.faceId === f.id ? 'active' : ''}`;
+        card.onclick = () => {
+          state.faceId = f.id;
+          const defAcc = ACCENTS.find(x => x.id === f.defaultAccent);
+          if (defAcc) state.accent = defAcc;
+          document.getElementById('selectedTitle').textContent = f.name;
+          document.getElementById('selectedSubtitle').textContent = f.sub;
+          buildUI();
+          drawAll();
+        };
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        cv.className = 'w-full aspect-[240/282] rounded-xl bg-black block';
+        cv.dataset.faceId = f.id;
+        const lbl = document.createElement('span');
+        lbl.className = 'text-xs font-semibold truncate w-full text-center';
+        lbl.textContent = f.name;
+        card.appendChild(cv);
+        card.appendChild(lbl);
+        grid.appendChild(card);
+      });
+    }
+
+    function drawAll() {
+      const now = new Date();
+      // Gently animate simulated HR
+      const mainCtx = document.getElementById('mainCanvas').getContext('2d');
+      renderFace(mainCtx, state.faceId, state, now);
+
+      document.querySelectorAll('#galleryGrid canvas').forEach(cv => {
+        const fid = cv.dataset.faceId;
+        const faceObj = FACES.find(x => x.id === fid);
+        const acc = fid === state.faceId ? state.accent : (ACCENTS.find(a => a.id === faceObj.defaultAccent) || state.accent);
+        renderFace(cv.getContext('2d'), fid, { ...state, accent: acc, aod: false }, now);
+      });
+    }
+
+    // Bind toggles
+    ['opt24h', 'optSeconds', 'optDate', 'optHr', 'optSteps', 'optBattery'].forEach(id => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        const map = {
+          opt24h: 'use24h', optSeconds: 'showSeconds', optDate: 'showDate',
+          optHr: 'showHr', optSteps: 'showSteps', optBattery: 'showBattery'
+        };
+        state[map[id]] = e.target.checked;
+        drawAll();
+      });
+    });
+
+    document.getElementById('aodToggleBtn').addEventListener('click', () => {
+      state.aod = !state.aod;
+      document.getElementById('aodToggleBtn').textContent = `وضع السكون (AOD): ${state.aod ? 'مفعّل' : 'متوقف'}`;
+      drawAll();
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const cv = document.getElementById('mainCanvas');
+      const a = document.createElement('a');
+      a.download = `QX11_${state.faceId}_240x282.png`;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    });
+
+    buildUI();
+    drawAll();
+    setInterval(drawAll, 1000);
+  </script>
+</body>
+</html>
